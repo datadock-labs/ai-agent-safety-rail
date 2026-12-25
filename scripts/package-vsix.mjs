@@ -32,14 +32,14 @@ function escapeXml(str) {
 function buildContentTypesXml() {
   return `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension=".json" ContentType="application/json" />
-  <Default Extension=".vsixmanifest" ContentType="text/xml" />
-  <Default Extension=".md" ContentType="text/markdown" />
-  <Default Extension=".mjs" ContentType="application/javascript" />
-  <Default Extension=".cjs" ContentType="application/javascript" />
-  <Default Extension=".js" ContentType="application/javascript" />
-  <Default Extension=".png" ContentType="image/png" />
-  <Default Extension=".txt" ContentType="text/plain" />
+  <Default Extension="json" ContentType="application/json" />
+  <Default Extension="vsixmanifest" ContentType="text/xml" />
+  <Default Extension="md" ContentType="text/markdown" />
+  <Default Extension="mjs" ContentType="application/javascript" />
+  <Default Extension="cjs" ContentType="application/javascript" />
+  <Default Extension="js" ContentType="application/javascript" />
+  <Default Extension="png" ContentType="image/png" />
+  <Default Extension="txt" ContentType="text/plain" />
 </Types>
 `;
 }
@@ -48,6 +48,8 @@ function buildVsixManifest() {
   const categories = (pkg.categories || ['Other']).join(',');
   const tags = (pkg.keywords || []).join(',');
   const repoUrl = pkg.repository?.url || '';
+  const bugsUrl = pkg.bugs?.url || (repoUrl ? `${repoUrl}/issues` : '');
+  const homeUrl = pkg.homepage || '';
   const engineVscode = pkg.engines?.vscode || '^1.85.0';
 
   return `<?xml version="1.0" encoding="utf-8"?>
@@ -66,9 +68,13 @@ function buildVsixManifest() {
       <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace" />
       <Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
       <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="${escapeXml(repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="${escapeXml(repoUrl)}" />
       <Property Id="Microsoft.VisualStudio.Services.Links.Repository" Value="${escapeXml(repoUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="${escapeXml(bugsUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="${escapeXml(homeUrl)}" />
+      <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
     </Properties>
-    <License>extension/LICENSE</License>
+    <License>extension/LICENSE.txt</License>
     <Icon>extension/${escapeXml(pkg.icon || 'assets/icon-128.png')}</Icon>
   </Metadata>
   <Installation>
@@ -79,7 +85,7 @@ function buildVsixManifest() {
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
-    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${escapeXml(pkg.icon || 'assets/icon-128.png')}" Addressable="true" />
   </Assets>
 </PackageManifest>
@@ -100,8 +106,10 @@ function collectFiles(dir, relPrefix = '') {
     if (entry.isDirectory()) {
       results.push(...collectFiles(fullPath, rel));
     } else if (entry.isFile()) {
+      const normalized = rel.replace(/\\/g, '/');
+      const zipRel = normalized === 'LICENSE' ? 'LICENSE.txt' : normalized;
       results.push({
-        zipPath: `extension/${rel.replace(/\\/g, '/')}`,
+        zipPath: `extension/${zipRel}`,
         data: fs.readFileSync(fullPath),
       });
     }
