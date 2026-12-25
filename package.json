@@ -1,0 +1,100 @@
+{
+  "name": "ai-agent-safety-rail",
+  "displayName": "AI-Agent Safety Rail & Policy Workbench",
+  "description": "Local zero-dependency policy gate & stdio MCP server for VS Code, Cursor, Windsurf, and Antigravity. Guards secrets, SQL, IaC, EU CRA/SBOM, and destructive AI-agent commands with zero egress.",
+  "publisher": "datadock-labs",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "DataDock Labs"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "mcp",
+    "ai-agent",
+    "shift-left",
+    "iac",
+    "sbom",
+    "sarif"
+  ],
+  "icon": "assets/icon-128.png",
+  "main": "./extension/extension.cjs",
+  "bin": {
+    "datadock-safety-rail": "./bin/safety-rail.mjs",
+    "datadock-safety-rail-mcp": "./bin/mcp-server.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/datadock-labs/ai-agent-safety-rail"
+  },
+  "homepage": "https://datadock-labs.github.io/",
+  "bugs": {
+    "url": "https://github.com/datadock-labs/ai-agent-safety-rail/issues"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "icon": "node scripts/generate-icon.mjs",
+    "package:vsix": "node scripts/package-vsix.mjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "datadockSafetyRail.scanWorkspace",
+        "title": "Safety Rail: Scan Workspace"
+      },
+      {
+        "command": "datadockSafetyRail.scanActiveFile",
+        "title": "Safety Rail: Scan Active File"
+      },
+      {
+        "command": "datadockSafetyRail.checkShellCommand",
+        "title": "Safety Rail: Check Shell Command"
+      },
+      {
+        "command": "datadockSafetyRail.exportSarif",
+        "title": "Safety Rail: Export SARIF 2.1.0 Report"
+      },
+      {
+        "command": "datadockSafetyRail.copyMcpConfig",
+        "title": "Safety Rail: Copy MCP Server Config JSON"
+      }
+    ],
+    "configuration": {
+      "title": "AI-Agent Safety Rail",
+      "properties": {
+        "datadockSafetyRail.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan files against .datadock-policy.json when saved."
+        },
+        "datadockSafetyRail.failOn": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "default": "error",
+          "description": "Minimum severity threshold that marks a scan as FAIL."
+        },
+        "datadockSafetyRail.configPath": {
+          "type": "string",
+          "default": ".datadock-policy.json",
+          "description": "Path to the shared DataDock policy configuration file."
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
