@@ -105,3 +105,8 @@ npm run package:vsix     # Build dist/datadock-labs.ai-agent-safety-rail-1.0.0.v
 ## License
 
 MIT — Copyright (c) 2026 DataDock Labs.
+
+## Companion JetBrains & CI/CD Tools (DataDock Labs)
+
+- **JetBrains Marketplace (Free, Offline):** [Cert & Config Inspector](https://plugins.jetbrains.com/plugin/37715-cert--config-inspector) · [SQL & Migration Safety Guard](https://plugins.jetbrains.com/plugin/37716-sql--migration-safety-guard) · [EU CRA SBOM & License Auditor](https://plugins.jetbrains.com/plugin/37727-eu-cra-sbom--license-auditor) · [API Contract & OWASP Guard](https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard)
+- **GitHub Marketplace (`node24`, Free):** [AI-PR & Shift-Left Policy Gate](https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate) · [EU CRA SBOM Gate](https://github.com/marketplace/actions/eu-cra-sbom-supply-chain-policy-gate) · [API Contract & IaC Blast Gate](https://github.com/marketplace/actions/api-contract-diff-iac-blast-radius-gate)
