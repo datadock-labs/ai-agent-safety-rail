@@ -96,6 +96,7 @@ describe('vsix packaging and repository hygiene', () => {
       '[Content_Types].xml',
       'extension.vsixmanifest',
       'extension/package.json',
+      'extension/LICENSE.txt',
       'extension/assets/icon-128.png',
       'extension/extension/extension.cjs',
       'extension/bin/mcp-server.mjs',
@@ -104,6 +105,7 @@ describe('vsix packaging and repository hygiene', () => {
     ]) {
       assert.ok(names.has(required), `Missing required VSIX entry: ${required}`);
     }
+    assert.equal(names.has('extension/LICENSE'), false, 'Extensionless extension/LICENSE breaks OPC');
 
     for (const name of names) {
       assert.ok(!name.startsWith('extension/test/'), `test/ leaked into VSIX: ${name}`);
