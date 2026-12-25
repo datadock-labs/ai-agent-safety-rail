@@ -86,7 +86,9 @@ describe('vsix packaging and repository hygiene', () => {
       'print(json.dumps({"bad": bad, "names": names}))',
     ].join('\n');
 
-    const py = spawnSync('py', ['-3', '-c', pyCode, info.outPath], { encoding: 'utf8' });
+    const pyCmd = process.platform === 'win32' ? 'py' : 'python3';
+    const pyArgs = process.platform === 'win32' ? ['-3', '-c', pyCode, info.outPath] : ['-c', pyCode, info.outPath];
+    const py = spawnSync(pyCmd, pyArgs, { encoding: 'utf8' });
     assert.equal(py.status, 0, py.stderr);
     const parsed = JSON.parse(py.stdout);
     assert.equal(parsed.bad, null);
