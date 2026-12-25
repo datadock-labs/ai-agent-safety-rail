@@ -108,5 +108,6 @@ MIT — Copyright (c) 2026 DataDock Labs.
 
 ## Companion JetBrains & CI/CD Tools (DataDock Labs)
 
+- **Install Now (Free, Verified Publisher):** [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-agent-safety-rail) · [Open VSX Registry](https://open-vsx.org/extension/datadock-labs/ai-agent-safety-rail) (Cursor, Windsurf, Antigravity, VSCodium)
 - **JetBrains Marketplace (Free, Offline):** [Cert & Config Inspector](https://plugins.jetbrains.com/plugin/37715-cert--config-inspector) · [SQL & Migration Safety Guard](https://plugins.jetbrains.com/plugin/37716-sql--migration-safety-guard) · [EU CRA SBOM & License Auditor](https://plugins.jetbrains.com/plugin/37727-eu-cra-sbom--license-auditor) · [API Contract & OWASP Guard](https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard)
 - **GitHub Marketplace (`node24`, Free):** [AI-PR & Shift-Left Policy Gate](https://github.com/marketplace/actions/ai-pr-shift-left-policy-gate) · [EU CRA SBOM Gate](https://github.com/marketplace/actions/eu-cra-sbom-supply-chain-policy-gate) · [API Contract & IaC Blast Gate](https://github.com/marketplace/actions/api-contract-diff-iac-blast-radius-gate)
